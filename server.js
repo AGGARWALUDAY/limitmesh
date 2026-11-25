@@ -8,15 +8,35 @@ const PORT = 3000;
 const metricsMiddleware = require("./metrics/metricsMiddleware");
 const { registry } = require("./metrics/registry");
 
-const algorithm = "sliding-window-log";
+// Rate limiter configuration from environment variables
+const algorithm = process.env.RATE_LIMIT_ALGORITHM || "sliding-window-log";
 
-const rateLimiter = createRateLimiter({
-  algorithm: algorithm,
-  limit: 5,
-  window: 60000,
-  failMode: "closed",
-});
+const limit = Number(process.env.RATE_LIMIT_LIMIT || 5);
+const window = Number(process.env.RATE_LIMIT_WINDOW_MS || 60000);
+const failMode = process.env.RATE_LIMIT_FAIL_MODE || "closed";
 
+// Build algorithm-specific configuration
+const rateLimiterOptions = {
+  algorithm,
+  failMode,
+};
+
+if (algorithm === "token-bucket") {
+  Object.assign(rateLimiterOptions, {
+    capacity: Number(process.env.TOKEN_BUCKET_CAPACITY || limit),
+    refillRate: Number(process.env.TOKEN_BUCKET_REFILL_RATE || limit),
+    refillWindow: Number(process.env.TOKEN_BUCKET_REFILL_WINDOW_MS || window),
+  });
+} else {
+  Object.assign(rateLimiterOptions, {
+    limit,
+    window,
+  });
+}
+
+console.log(`Active rate-limiting algorithm: ${algorithm}`);
+
+const rateLimiter = createRateLimiter(rateLimiterOptions);
 app.use(metricsMiddleware(algorithm));
 
 // Prometheus metrics endpoint
