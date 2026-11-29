@@ -1,26 +1,20 @@
 const { randomUUID } = require("crypto");
 const setRateLimitHeaders = require("../utils/rateLimitHeaders");
 const { StorageUnavailableError } = require("../storage/errors");
+const getClientKey = require("../utils/clientKey");
 
 function slidingWindowLog(options, store) {
   const { limit, window, failMode } = options;
 
   return async (req, res, next) => {
     try {
-      const ip = req.headers["x-test-ip"] || req.ip;
-      const key = `limitmesh:sliding-window-log:${ip}`;
+      const clientKey = getClientKey(req);
+      const key = `limitmesh:sliding-window-log:${clientKey}`;
 
-      const currentTime = Date.now();
       const requestId = randomUUID();
 
-      const { allowed, remaining, resetTime, retryAfter } =
-        await store.checkSlidingWindowLog(
-          key,
-          limit,
-          window,
-          currentTime,
-          requestId
-        );
+      const { allowed, remaining, resetTime, retryAfter, currentTime } =
+        await store.checkSlidingWindowLog(key, limit, window, requestId);
 
       setRateLimitHeaders(res, {
         limit,

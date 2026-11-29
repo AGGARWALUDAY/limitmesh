@@ -1,13 +1,13 @@
 const setRateLimitHeaders = require("../utils/rateLimitHeaders");
 const { StorageUnavailableError } = require("../storage/errors");
-
+const getClientKey = require("../utils/clientKey");
 function fixedWindow(options, store) {
   const { limit, window, failMode } = options;
 
   return async (req, res, next) => {
     try {
-      const ip = req.headers["x-test-ip"] || req.ip;
-      const key = `limitmesh:fixed-window:${ip}`;
+      const clientKey = getClientKey(req);
+      const key = `limitmesh:fixed-window:${clientKey}`;
 
       const currentTime = Date.now();
 

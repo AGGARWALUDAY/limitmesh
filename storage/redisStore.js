@@ -78,15 +78,15 @@ class RedisStore {
     );
   }
 
-  async checkSlidingWindowCounter(key, limit, window, currentTime) {
+  async checkSlidingWindowCounter(key, limit, window) {
     return this.#executeRedisOperation("sliding_window_counter", () =>
-      slidingWindowCounterCheck(key, limit, window, currentTime)
+      slidingWindowCounterCheck(key, limit, window)
     );
   }
 
-  async checkSlidingWindowLog(key, limit, window, currentTime, requestId) {
+  async checkSlidingWindowLog(key, limit, window, requestId) {
     return this.#executeRedisOperation("sliding_window_log", () =>
-      slidingWindowLogCheck(key, limit, window, currentTime, requestId)
+      slidingWindowLogCheck(key, limit, window, requestId)
     );
   }
 

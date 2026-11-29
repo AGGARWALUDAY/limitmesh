@@ -1,18 +1,18 @@
 const setRateLimitHeaders = require("../utils/rateLimitHeaders");
 const { StorageUnavailableError } = require("../storage/errors");
+const getClientKey = require("../utils/clientKey");
 
 function slidingWindowCounter(options, store) {
   const { limit, window, failMode } = options;
 
   return async (req, res, next) => {
     try {
-      const ip = req.headers["x-test-ip"] || req.ip;
-      const key = `limitmesh:sliding-window-counter:${ip}`;
-      const currentTime = Date.now();
+      const clientKey = getClientKey(req);
+      const key = `limitmesh:sliding-window-counter:${clientKey}`;
 
-      const { allowed, remaining, resetTime, retryAfter } =
-        await store.checkSlidingWindowCounter(key, limit, window, currentTime);
-
+      const { allowed, remaining, resetTime, retryAfter, currentTime } =
+        await store.checkSlidingWindowCounter(key, limit, window);
+        
       setRateLimitHeaders(res, {
         limit,
         remaining,

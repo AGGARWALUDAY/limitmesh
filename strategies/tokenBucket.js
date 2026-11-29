@@ -1,14 +1,15 @@
 const setRateLimitHeaders = require("../utils/rateLimitHeaders");
 const { StorageUnavailableError } = require("../storage/errors");
+const getClientKey = require("../utils/clientKey");
 
 function tokenBucket(options, store) {
   const { capacity, refillRate, refillWindow, failMode } = options;
 
   return async (req, res, next) => {
     try {
-      const ip = req.headers["x-test-ip"] || req.ip;
-      const key = `limitmesh:token-bucket:${ip}`;
-
+      const clientKey = getClientKey(req);
+      const key = `limitmesh:token-bucket:${clientKey}`;
+      
       const { allowed, remaining, retryAfterMs, currentTime, timeToFullMs } =
         await store.checkTokenBucket(key, capacity, refillRate, refillWindow);
 
