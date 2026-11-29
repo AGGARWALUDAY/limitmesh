@@ -1,0 +1,158 @@
+{
+    "metrics": {
+        "vus": {
+            "value": 0,
+            "min": 0,
+            "max": 5
+        },
+        "http_req_blocked": {
+            "min": 0,
+            "med": 0,
+            "max": 10.9927,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.0059047166666666645
+        },
+        "http_req_tls_handshaking": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0
+        },
+        "http_req_failed": {
+            "passes": 1047,
+            "fails": 4953,
+            "thresholds": {
+                "rate==0": true
+            },
+            "value": 0.1745
+        },
+        "data_received": {
+            "rate": 45231.59873305551,
+            "count": 2713922
+        },
+        "iterations": {
+            "count": 6000,
+            "rate": 99.99903917589859
+        },
+        "data_sent": {
+            "count": 639299,
+            "rate": 10654.880957685466
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 10.216879999999989,
+            "avg": 4.7745663234403475,
+            "min": 1.0394,
+            "med": 3.7798,
+            "max": 67.1821,
+            "p(90)": 6.956400000000002
+        },
+        "http_reqs": {
+            "count": 6000,
+            "rate": 99.99903917589859
+        },
+        "http_req_receiving": {
+            "med": 0,
+            "max": 7.1748,
+            "p(90)": 0.5277,
+            "p(95)": 0.6053250000000004,
+            "avg": 0.09023536666666661,
+            "min": 0
+        },
+        "dropped_iterations": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "http_req_sending": {
+            "avg": 0.0075299166666666665,
+            "min": 0,
+            "med": 0,
+            "max": 4.4859,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "checks": {
+            "passes": 15906,
+            "fails": 2094,
+            "thresholds": {
+                "rate==1": true
+            },
+            "value": 0.8836666666666667
+        },
+        "http_req_duration": {
+            "min": 0.5256,
+            "med": 3.47365,
+            "max": 67.1821,
+            "p(90)": 6.517130000000003,
+            "p(95)": 9.160205000000001,
+            "avg": 4.3156614000000095,
+            "thresholds": {
+                "p(95)<200": false,
+                "p(99)<500": false
+            }
+        },
+        "vus_max": {
+            "max": 20,
+            "value": 20,
+            "min": 20
+        },
+        "iteration_duration": {
+            "min": 0.5256,
+            "med": 3.724,
+            "max": 71.7733,
+            "p(90)": 6.855460000000001,
+            "p(95)": 9.600200000000005,
+            "avg": 4.577745900000002
+        },
+        "http_req_waiting": {
+            "max": 67.1821,
+            "p(90)": 6.252270000000001,
+            "p(95)": 8.934305000000005,
+            "avg": 4.217896116666679,
+            "min": 0.5193,
+            "med": 3.3779000000000003
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "max": 1.1835,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.0018352166666666667,
+            "min": 0
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "status is 200": {
+                "id": "6210a8cd14cd70477eba5c5e4cb3fb5f",
+                "passes": 4953,
+                "fails": 1047,
+                "name": "status is 200",
+                "path": "::status is 200"
+            },
+            "Nginx forwarded request": {
+                "path": "::Nginx forwarded request",
+                "id": "a8a2570f7fc1edd116475b49a28380bc",
+                "passes": 6000,
+                "fails": 0,
+                "name": "Nginx forwarded request"
+            },
+            "rate limit header exists": {
+                "name": "rate limit header exists",
+                "path": "::rate limit header exists",
+                "id": "bd567217a3cf2c030761497845ef9fc6",
+                "passes": 4953,
+                "fails": 1047
+            }
+        }
+    }
+}
