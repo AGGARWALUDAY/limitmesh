@@ -219,6 +219,10 @@ Add a Prometheus data source in Grafana using:
 ```text
 http://prometheus:9090
 ```
+### Grafana Dashboard
+
+![LimitMesh Grafana Dashboard](screenshots/grafana-dashboard.png)
+
 
 ### Custom metrics
 
